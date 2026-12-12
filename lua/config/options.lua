@@ -23,10 +23,10 @@ opt.splitright = true
 opt.splitbelow = true
 opt.updatetime = 300
 
--- Completion popup: appears as you type after a short pause (like Corfu)
-opt.autocomplete = true
-opt.autocompletedelay = 200
-opt.completeopt = { "menuone", "noselect", "popup" }
+-- Completion menu: first item preselected but not inserted, so Enter
+-- accepts it (like Corfu). The popup is opened by the trigger in lsp.lua.
+opt.completeopt = { "menuone", "noinsert", "popup" }
+opt.pumheight = 10 -- menu shows at most 10 rows; the rest scrolls
 
 local group = vim.api.nvim_create_augroup("config_options", { clear = true })
 

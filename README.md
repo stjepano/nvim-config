@@ -81,13 +81,26 @@ that isn't a function shows `No function signature found for NAME`.
 
 ### Completion
 
-The completion menu opens as you type, after a 0.2-second pause. Move with
-`Ctrl-n`/`Ctrl-p`, accept with `Ctrl-y`, dismiss with `Ctrl-e`.
+Like Corfu: the menu opens after a 0.2-second pause once you have typed 2
+characters of a word, or right after `.` / `->`. A new line never opens it.
+It shows up to 15 suggestions from clangd, 10 rows at a time.
+
+| Keys | Action |
+| --- | --- |
+| `Enter` | Accept the selected item (the first is preselected) |
+| `Ctrl-n` / `Ctrl-p` | Select the next / previous item |
+| `Ctrl-e` | Close the menu without accepting |
+| `Ctrl-x Ctrl-o` | Open the menu now |
+
+When the menu is closed, `Enter` is an ordinary new line. Accepting a
+function inserts its parameters as placeholders: type to replace the
+selected one.
 
 ### Editing
 
 | Keys | Action |
 | --- | --- |
+| `jj` (insert mode) | Leave insert mode, like `Esc` |
 | `Alt-j` / `Alt-k` (or `Alt-↓` / `Alt-↑`) | Move the line or selection down / up |
 | `Space t t` | Open or hide the terminal |
 | `Esc Esc` (in the terminal) | Leave terminal input, so normal keys work |

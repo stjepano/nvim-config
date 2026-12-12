@@ -29,6 +29,18 @@ map("n", "<leader>cs", function() require("config.signature").insert() end,
 map("n", "<leader>ck", tools.hover_to_split, { desc = "Documentation in a split" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
 
+-- Enter accepts the selected completion; otherwise it is a normal Enter
+-- (through mini.pairs, which splits `{}` onto separate lines)
+map("i", "<CR>", function()
+  if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected ~= -1 then
+    return vim.keycode("<C-y>")
+  end
+  return require("mini.pairs").cr()
+end, { expr = true, replace_keycodes = false, desc = "Accept completion or newline" })
+
+-- jj in insert mode leaves to normal mode, like Esc
+map("i", "jj", "<Esc>", { desc = "Leave insert mode" })
+
 -- Move the line or selection up/down (Emacs move-text)
 map("n", "<A-j>", "<cmd>move .+1<cr>==", { desc = "Move line down" })
 map("n", "<A-k>", "<cmd>move .-2<cr>==", { desc = "Move line up" })
