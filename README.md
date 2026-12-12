@@ -47,6 +47,7 @@ Formatting follows the nearest `.clang-format` (for example `~/.clang-format`).
 | `Space f d` | Diagnostics in the buffer |
 | `Space f o` | Recent files |
 | `Space f r` | Resume the last search |
+| `Space f h` | Search Neovim help |
 
 In a picker, type to filter, move with `Ctrl-n`/`Ctrl-p` or the arrows, and
 press `Enter` to open. `Esc` closes it.
@@ -132,6 +133,7 @@ downloads its server; sign in with `:Copilot auth signin` if asked.
 | `M-.` / `M-,` | `gd` / `Ctrl-o` | Definition / back |
 | `M-?` | `grr` | References |
 | `C-h .` | `K` | Documentation at point |
+| `C-h f` / `C-h v` | `Space f h` or `:help topic` | Look up help |
 | `C-c f` | `Space c s` | Insert function signature |
 | `C-c t` | `Space t t` | Terminal |
 | `M-x copilot-mode` | `Space a c` | Toggle Copilot |
