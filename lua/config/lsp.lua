@@ -3,7 +3,11 @@
 -- ~/.clang-format (or the project's) for formatting.
 
 vim.lsp.config("clangd", {
-  cmd = { "clangd", "--limit-results=15" }, -- at most 15 completion items
+  cmd = {
+    "clangd",
+    "--limit-results=15",        -- at most 15 completion items
+    "--header-insertion=never",  -- accepting an item never adds an #include
+  },
   filetypes = { "c", "cpp", "objc", "objcpp" },
   root_markers = { ".clangd", "compile_commands.json", "compile_flags.txt", ".git" },
 })
@@ -80,7 +84,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 
     -- Completion items from the server, applied with their side effects
-    -- (e.g. adding #include) when accepted
+    -- (such as snippet placeholders) when accepted
     if client:supports_method("textDocument/completion") then
       vim.lsp.completion.enable(true, client.id, buf)
       setup_completion_trigger(buf)

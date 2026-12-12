@@ -99,7 +99,9 @@ that isn't a function shows `No function signature found for NAME`.
 
 Like Corfu: the menu opens after a 0.2-second pause once you have typed 2
 characters of a word, or right after `.` / `->`. A new line never opens it.
-It shows up to 15 suggestions from clangd, 10 rows at a time.
+It shows up to 15 suggestions from clangd, 10 rows at a time. Accepting
+one never adds an `#include`; add those yourself (or with `gra` when clangd
+offers it as a fix).
 
 | Keys | Action |
 | --- | --- |

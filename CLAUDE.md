@@ -45,7 +45,8 @@ mini.pairs, copilot.lua.
   trigger (2+ word characters or `.`/`->`, 200 ms debounce, no reopen after
   accepting). `completeopt` preselects without inserting; `<CR>` accepts
   with `<C-y>` when an item is selected, else falls back to
-  `MiniPairs.cr()`. clangd runs with `--limit-results=15`.
+  `MiniPairs.cr()`. clangd runs with `--limit-results=15`
+  and `--header-insertion=never` (completion never adds `#include`).
 - Copilot is off by default. `copilot.lua` is set up on the first
   `<leader>ac`; `should_attach` checks `vim.b.copilot_enabled`, so it is
   per buffer, like Emacs's `copilot-mode`.
