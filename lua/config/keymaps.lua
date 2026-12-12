@@ -17,6 +17,27 @@ map("n", "<leader>fo", fzf.oldfiles, { desc = "Recent files" })
 map("n", "<leader>fr", fzf.resume, { desc = "Resume last search" })
 map("n", "<leader>fh", fzf.helptags, { desc = "Search Neovim help" })
 
+-- Windows: Space w + key runs Ctrl-w + key, with `o` as Emacs's other-window
+-- (C-x o) rather than Vim's "close the others", which moves to `O`.
+for key, spec in pairs({
+  o = { "<C-w>w", "Other window" },
+  s = { "<C-w>s", "Split below" },
+  v = { "<C-w>v", "Split right" },
+  c = { "<C-w>c", "Close window" },
+  O = { "<C-w>o", "Close other windows" },
+  ["="] = { "<C-w>=", "Equalize window sizes" },
+  h = { "<C-w>h", "Go to window left" },
+  j = { "<C-w>j", "Go to window below" },
+  k = { "<C-w>k", "Go to window above" },
+  l = { "<C-w>l", "Go to window right" },
+  H = { "<C-w>H", "Move window to far left" },
+  J = { "<C-w>J", "Move window to bottom" },
+  K = { "<C-w>K", "Move window to top" },
+  L = { "<C-w>L", "Move window to far right" },
+}) do
+  map("n", "<leader>w" .. key, spec[1], { desc = spec[2] })
+end
+
 -- Code (LSP). Built-in defaults also apply: K hover, grn rename,
 -- grr references, gra code action, gri implementation, gO symbols,
 -- Ctrl-S signature help in insert mode, [d ]d diagnostics.

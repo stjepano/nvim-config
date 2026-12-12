@@ -52,6 +52,21 @@ Formatting follows the nearest `.clang-format` (for example `~/.clang-format`).
 In a picker, type to filter, move with `Ctrl-n`/`Ctrl-p` or the arrows, and
 press `Enter` to open. `Esc` closes it.
 
+### Windows
+
+`Space w` followed by a key does what `Ctrl-w` followed by that key does,
+except `o`, which goes to the other window as in Emacs.
+
+| Keys | Action |
+| --- | --- |
+| `Space w o` | Go to the other (next) window |
+| `Space w s` / `Space w v` | Split below / split right |
+| `Space w h` / `j` / `k` / `l` | Go to the window left / below / above / right |
+| `Space w H` / `J` / `K` / `L` | Move the window to the far left / bottom / top / far right |
+| `Space w =` | Make all windows the same size |
+| `Space w c` | Close the window |
+| `Space w O` | Close all other windows |
+
 ### Code (clangd)
 
 | Keys | Action |
@@ -143,6 +158,10 @@ downloads its server; sign in with `:Copilot auth signin` if asked.
 | `C-h f` / `C-h v` | `Space f h` or `:help topic` | Look up help |
 | `C-c f` | `Space c s` | Insert function signature |
 | `C-c t` | `Space t t` | Terminal |
+| `C-x o` | `Space w o` | Other window |
+| `C-x 2` / `C-x 3` | `Space w s` / `Space w v` | Split below / right |
+| `C-x 0` / `C-x 1` | `Space w c` / `Space w O` | Close window / close the others |
+| `S-<arrow>` (windmove) | `Space w h/j/k/l` | Go to the window in a direction |
 | `M-x copilot-mode` | `Space a c` | Toggle Copilot |
 | `M-<up>` / `M-<down>` | `Alt-k` / `Alt-j` | Move line |
 | `C-S-<return>` | `O` | Open a line above |
