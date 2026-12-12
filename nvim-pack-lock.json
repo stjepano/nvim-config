@@ -1,0 +1,20 @@
+{
+  "plugins": {
+    "copilot.lua": {
+      "rev": "e32af8b7a41e3fc8f57e6735d3a75973b32bbab1",
+      "src": "https://github.com/zbirenbaum/copilot.lua"
+    },
+    "fzf-lua": {
+      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "src": "https://github.com/ibhagwan/fzf-lua"
+    },
+    "mini.pairs": {
+      "rev": "e332261859814c307e72458222070f84b6d6f4e8",
+      "src": "https://github.com/nvim-mini/mini.pairs"
+    },
+    "modus-themes.nvim": {
+      "rev": "15ffb5ab6a12f72ee1e8393fe5810d5317da2d3e",
+      "src": "https://github.com/miikanissi/modus-themes.nvim"
+    }
+  }
+}

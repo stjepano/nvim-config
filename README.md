@@ -1,0 +1,146 @@
+# Neovim configuration
+
+A compact Neovim setup for **C development**, the counterpart of my Emacs
+configuration. Built for Neovim 0.13 in a terminal, using built-in features
+wherever they exist: the LSP client, completion, Tree-sitter and the
+`vim.pack` plugin manager.
+
+- **Code:** clangd for completion, navigation, diagnostics and formatting on save.
+- **Find:** fzf-lua for files, buffers, project search and symbols.
+- **Extras:** a toggleable terminal, optional Copilot, and a command that
+  writes out a function's full signature for you to fill in.
+
+## Setup
+
+Install the external tools:
+
+| Tool | Used for |
+| --- | --- |
+| `clangd` | C/C++ language server |
+| `fzf`, `rg`, `fd`, `bat` | fzf-lua's picker, project search, file listing and previews |
+| `wl-copy` (Wayland) | Sharing yanks with the system clipboard |
+
+Copilot needs nothing extra: it downloads its own server the first time it
+starts.
+
+Clone this repository to `~/.config/nvim` and start `nvim`. The plugins
+install on first start, at the versions pinned in `nvim-pack-lock.json`.
+
+clangd needs `compile_commands.json` for your project's include paths and
+flags; for CMake, configure with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`.
+Formatting follows the nearest `.clang-format` (for example `~/.clang-format`).
+
+## Keys
+
+`<leader>` is **Space**. Run `:map <leader>` to list leader keys.
+
+### Find (fzf-lua)
+
+| Keys | Action |
+| --- | --- |
+| `Space f f` | Find a file |
+| `Space f g` | Search project text (ripgrep) |
+| `Space f w` | Search project for the word under the cursor |
+| `Space f b` | Switch buffer |
+| `Space f l` | Search lines in the buffer |
+| `Space f s` / `Space f S` | Jump to a symbol in the buffer / project |
+| `Space f d` | Diagnostics in the buffer |
+| `Space f o` | Recent files |
+| `Space f r` | Resume the last search |
+
+In a picker, type to filter, move with `Ctrl-n`/`Ctrl-p` or the arrows, and
+press `Enter` to open. `Esc` closes it.
+
+### Code (clangd)
+
+| Keys | Action |
+| --- | --- |
+| `gd` / `gD` | Go to definition / declaration |
+| `Ctrl-o` / `Ctrl-i` | Jump back / forward |
+| `K` | Hover documentation (press again to enter the window) |
+| `Space c k` | Documentation in a split that stays open (`q` closes it) |
+| `Ctrl-s` (insert mode) | Signature help while typing arguments |
+| `grr` | Find references |
+| `grn` | Rename symbol everywhere |
+| `gra` | Code actions |
+| `gO` | Symbols in the buffer |
+| `[d` / `]d` | Previous / next diagnostic |
+| `Space c d` | Show the diagnostics for this line |
+| `Space c f` | Format the buffer (also happens on save) |
+| `Space c s` | Replace the function name under the cursor with its signature |
+
+**Space c s** turns `add` into
+
+```c
+int add(int a,
+        int b)
+```
+
+with the cursor on the first parameter, ready to be overwritten. A name
+that isn't a function shows `No function signature found for NAME`.
+
+### Completion
+
+The completion menu opens as you type, after a 0.2-second pause. Move with
+`Ctrl-n`/`Ctrl-p`, accept with `Ctrl-y`, dismiss with `Ctrl-e`.
+
+### Editing
+
+| Keys | Action |
+| --- | --- |
+| `Alt-j` / `Alt-k` (or `Alt-↓` / `Alt-↑`) | Move the line or selection down / up |
+| `Space t t` | Open or hide the terminal |
+| `Esc Esc` (in the terminal) | Leave terminal input, so normal keys work |
+| `Space a c` | Turn Copilot on or off in this buffer |
+
+### Copilot
+
+Copilot is **off by default**. `Space a c` starts it and enables it for the
+current buffer; press it again to turn it off there. On first use it
+downloads its server; sign in with `:Copilot auth signin` if asked.
+
+| Keys (insert mode) | Action |
+| --- | --- |
+| `Alt-Enter` | Accept the suggestion |
+| `Alt-w` / `Alt-l` | Accept one word / one line |
+| `Alt-]` / `Alt-[` | Next / previous suggestion |
+| `Ctrl-]` | Dismiss |
+
+## Emacs to Neovim cheat sheet
+
+| Emacs | Neovim | Action |
+| --- | --- | --- |
+| `C-x C-f` | `:e file` or `Space f f` | Open a file |
+| `C-x C-s` | `:w` | Save |
+| `C-x b` | `Space f b` | Switch buffer |
+| `C-c s` | `Space f g` | Search project text |
+| `C-c l` | `Space f l` | Search lines in the buffer |
+| `C-c i` | `Space f s` | Jump to a symbol |
+| `M-.` / `M-,` | `gd` / `Ctrl-o` | Definition / back |
+| `M-?` | `grr` | References |
+| `C-h .` | `K` | Documentation at point |
+| `C-c f` | `Space c s` | Insert function signature |
+| `C-c t` | `Space t t` | Terminal |
+| `M-x copilot-mode` | `Space a c` | Toggle Copilot |
+| `M-<up>` / `M-<down>` | `Alt-k` / `Alt-j` | Move line |
+| `C-S-<return>` | `O` | Open a line above |
+| `C-S-<backspace>` | `dd` | Delete the line |
+| `M-g g` | `42G` or `:42` | Go to line 42 |
+| `M-%` in a region | `:'<,'>s/old/new/gc` | Replace in the selection |
+| `C-/` | `u` | Undo |
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `init.lua` | Leader key and module loading |
+| `lua/config/options.lua` | Editor options, C indentation, Tree-sitter |
+| `lua/config/plugins.lua` | Plugin list and setup |
+| `lua/config/lsp.lua` | clangd, completion, format on save |
+| `lua/config/keymaps.lua` | Key bindings |
+| `lua/config/tools.lua` | Terminal, hover split and Copilot toggle |
+| `lua/config/signature.lua` | The insert-signature command |
+| `nvim-pack-lock.json` | Pinned plugin versions (managed by `vim.pack`) |
+
+Update plugins with `:packupdate`, review the changes, and `:write` to
+apply them.
