@@ -107,6 +107,13 @@ selected one.
 | `Esc Esc` (in the terminal) | Leave terminal input, so normal keys work |
 | `Space a c` | Turn Copilot on or off in this buffer |
 
+The terminal opens beside the current window, like `C-x 3`: in the
+window to the right (or left) if there is one, otherwise in a new split
+to the right, and takes the focus. `Space t t` from the terminal (after
+`Esc Esc`) hides it again: the window gets back the file it showed, or
+the split closes, and the focus returns to where you were. If the
+terminal is open but you are in another window, `Space t t` jumps to it.
+
 ### Copilot
 
 Copilot is **off by default**. `Space a c` starts it and enables it for the

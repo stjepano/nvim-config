@@ -2,28 +2,88 @@
 local M = {}
 
 -- Terminal ---------------------------------------------------------------
--- One terminal at the bottom, toggled open and closed (like Eat on C-c t).
+-- One terminal, toggled open and closed (like Eat on C-c t). It opens in
+-- the window beside the current one, or in a new split to the right when
+-- there is none (like C-x 3), and takes the focus.
 
 local term_buf
+local term_origin -- the window the terminal was opened from
 
-function M.toggle_terminal()
+-- The window showing the terminal in this tab, if any
+local function term_win()
   if term_buf and vim.api.nvim_buf_is_valid(term_buf) then
     local win = vim.fn.bufwinid(term_buf)
     if win ~= -1 then
-      if #vim.api.nvim_tabpage_list_wins(0) > 1 then
-        vim.api.nvim_win_hide(win)
-      end
-      return
+      return win
     end
-    vim.cmd("botright split")
+  end
+end
+
+-- The window to the right of the current one, else to the left
+local function side_win()
+  local current = vim.fn.winnr()
+  for _, dir in ipairs({ "l", "h" }) do
+    local nr = vim.fn.winnr(dir)
+    if nr ~= 0 and nr ~= current then
+      return vim.fn.win_getid(nr)
+    end
+  end
+end
+
+-- Undo what opening did: give the window back the buffer the terminal
+-- replaced, or close the split that was made for it
+local function hide_terminal(win)
+  local replaced = vim.w[win].term_replaced
+  vim.w[win].term_replaced = nil
+  if replaced and vim.api.nvim_buf_is_valid(replaced) then
+    vim.api.nvim_win_set_buf(win, replaced)
+  elseif #vim.tbl_filter(function(w)
+    return vim.api.nvim_win_get_config(w).relative == ""
+  end, vim.api.nvim_tabpage_list_wins(0)) > 1 then
+    vim.api.nvim_win_hide(win)
+  else
+    -- The terminal is the only window: show the previous buffer instead
+    local alt = vim.fn.bufnr("#")
+    if alt > 0 and alt ~= term_buf then
+      vim.api.nvim_win_set_buf(win, alt)
+    else
+      vim.cmd.enew()
+    end
+  end
+  if term_origin and term_origin ~= win and vim.api.nvim_win_is_valid(term_origin) then
+    vim.api.nvim_set_current_win(term_origin)
+  end
+end
+
+function M.toggle_terminal()
+  local win = term_win()
+  if win then
+    if win == vim.api.nvim_get_current_win() then
+      hide_terminal(win)
+    else
+      -- Visible but elsewhere: go to it
+      vim.api.nvim_set_current_win(win)
+      vim.cmd.startinsert()
+    end
+    return
+  end
+
+  term_origin = vim.api.nvim_get_current_win()
+  local target = side_win()
+  if target then
+    vim.api.nvim_set_current_win(target)
+    vim.w[target].term_replaced = vim.api.nvim_win_get_buf(target)
+  else
+    vim.cmd("rightbelow vsplit")
+    vim.w.term_replaced = nil
+  end
+  if term_buf and vim.api.nvim_buf_is_valid(term_buf) then
     vim.api.nvim_win_set_buf(0, term_buf)
   else
-    vim.cmd("botright split")
     vim.cmd.terminal()
     term_buf = vim.api.nvim_get_current_buf()
     vim.bo[term_buf].buflisted = false
   end
-  vim.api.nvim_win_set_height(0, 15)
   vim.cmd.startinsert()
 end
 
