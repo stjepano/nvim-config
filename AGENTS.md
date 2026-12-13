@@ -62,4 +62,5 @@ mini.pairs, copilot.lua.
 
 - When adding or changing a key, update `README.md`: its key tables and the
   Emacs-to-Neovim cheat sheet.
-- Local git repo, no remote yet. Commit only when asked.
+- Git repo with `origin` at github.com/stjepano/nvim-config. Commit only
+  when asked.
