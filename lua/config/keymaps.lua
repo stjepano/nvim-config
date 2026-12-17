@@ -63,6 +63,16 @@ end, { expr = true, replace_keycodes = false, desc = "Accept completion or newli
 -- jj in insert mode leaves to normal mode, like Esc
 map("i", "jj", "<Esc>", { desc = "Leave insert mode" })
 
+-- Tree-sitter textobjects: jump between functions (Emacs C-M-a / C-M-e).
+-- Works in normal, visual and operator-pending mode, so d]f deletes to the
+-- next function. The C parser ships with Neovim; the queries come from
+-- nvim-treesitter-textobjects.
+local ts_move = require("nvim-treesitter-textobjects.move")
+map({ "n", "x", "o" }, "]f", function() ts_move.goto_next_start("@function.outer", "textobjects") end,
+  { desc = "Next function" })
+map({ "n", "x", "o" }, "[f", function() ts_move.goto_previous_start("@function.outer", "textobjects") end,
+  { desc = "Previous function" })
+
 -- Move the line or selection up/down (Emacs move-text)
 map("n", "<A-j>", "<cmd>move .+1<cr>==", { desc = "Move line down" })
 map("n", "<A-k>", "<cmd>move .-2<cr>==", { desc = "Move line up" })

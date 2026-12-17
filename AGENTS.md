@@ -22,7 +22,10 @@ source under `~/.local/share/nvim/site/pack/core/opt/` before configuring it.
 
 Managed by the built-in `vim.pack`. `nvim-pack-lock.json` pins versions and
 is committed; don't edit it by hand. Plugins: modus-themes.nvim, fzf-lua,
-mini.pairs, copilot.lua.
+mini.pairs, copilot.lua, nvim-treesitter-textobjects. The main
+nvim-treesitter plugin is deliberately NOT used: the C parser ships with
+Neovim and the textobjects plugin carries its own queries, so
+nvim-treesitter would only add a tree-sitter-CLI dependency.
 
 ## Testing
 

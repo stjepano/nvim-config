@@ -120,6 +120,7 @@ selected one.
 | Keys | Action |
 | --- | --- |
 | `jj` (insert mode) | Leave insert mode, like `Esc` |
+| `]f` / `[f` | Jump to the next / previous function (Tree-sitter) |
 | `Alt-j` / `Alt-k` (or `Alt-↓` / `Alt-↑`) | Move the line or selection down / up |
 | `Space t t` | Open or hide the terminal |
 | `Esc Esc` (in the terminal) | Leave terminal input, so normal keys work |
@@ -168,6 +169,7 @@ downloads its server; sign in with `:Copilot auth signin` if asked.
 | `S-<arrow>` (windmove) | `Space w h/j/k/l` | Go to the window in a direction |
 | `M-x copilot-mode` | `Space a c` | Toggle Copilot |
 | `M-<up>` / `M-<down>` | `Alt-k` / `Alt-j` | Move line |
+| `C-M-e` / `C-M-a` | `]f` / `[f` | Next / previous function |
 | `C-S-<return>` | `O` | Open a line above |
 | `C-S-<backspace>` | `dd` | Delete the line |
 | `M-g g` | `42G` or `:42` | Go to line 42 |

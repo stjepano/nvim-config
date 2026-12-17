@@ -9,6 +9,9 @@ vim.pack.add({
   gh("ibhagwan/fzf-lua"),
   gh("nvim-mini/mini.pairs"),
   gh("zbirenbaum/copilot.lua"), -- set up on demand, see config.tools
+  -- Textobjects (]f/[f etc.): queries only, the C parser ships with Neovim,
+  -- so the main nvim-treesitter plugin is not needed
+  gh("nvim-treesitter/nvim-treesitter-textobjects"),
 }, { confirm = false })
 
 require("modus-themes").setup({
@@ -21,3 +24,7 @@ vim.cmd.colorscheme("modus_vivendi")
 require("fzf-lua").setup({})
 
 require("mini.pairs").setup()
+
+require("nvim-treesitter-textobjects").setup({
+  move = { set_jumps = true }, -- function jumps go into the jumplist (Ctrl-o returns)
+})
