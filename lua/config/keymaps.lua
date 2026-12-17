@@ -49,6 +49,7 @@ map("n", "<leader>cs", function() require("config.signature").insert() end,
   { desc = "Insert function signature" })
 map("n", "<leader>ck", tools.hover_to_split, { desc = "Documentation in a split" })
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
+map("n", "<leader>co", tools.other_file, { desc = "Open header/implementation file" })
 
 -- Enter accepts the selected completion; otherwise it is a normal Enter
 -- (through mini.pairs, which splits `{}` onto separate lines)

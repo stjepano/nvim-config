@@ -84,6 +84,7 @@ except `o`, which goes to the other window as in Emacs.
 | `Space c d` | Show the diagnostics for this line |
 | `Space c f` | Format the buffer (also happens on save) |
 | `Space c s` | Replace the function name under the cursor with its signature |
+| `Space c o` | Open the header/implementation file (reuses the other window, or splits vertically) |
 
 **Space c s** turns `add` into
 
@@ -159,6 +160,7 @@ downloads its server; sign in with `:Copilot auth signin` if asked.
 | `C-h .` | `K` | Documentation at point |
 | `C-h f` / `C-h v` | `Space f h` or `:help topic` | Look up help |
 | `C-c f` | `Space c s` | Insert function signature |
+| `C-x C-v` | `Space c o` | Open the other (header/implementation) file |
 | `C-c t` | `Space t t` | Terminal |
 | `C-x o` | `Space w o` | Other window |
 | `C-x 2` / `C-x 3` | `Space w s` / `Space w v` | Split below / right |

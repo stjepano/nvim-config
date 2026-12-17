@@ -119,6 +119,62 @@ function M.hover_to_split()
   end, buf)
 end
 
+-- Other file (header/implementation) --------------------------------------
+-- Like Emacs's find-alternate-file (C-x C-v): for foo.c open foo.h and
+-- vice versa. If the file is already shown in a window, go there; else
+-- reuse the other window if a split exists, otherwise split vertically.
+
+local header_exts = { "h", "hpp", "hh", "hxx" }
+local source_exts = { "c", "cc", "cpp", "cxx" }
+
+function M.other_file()
+  local file = vim.api.nvim_buf_get_name(0)
+  if file == "" then
+    vim.notify("Buffer has no file name", vim.log.levels.WARN)
+    return
+  end
+  local dir = vim.fn.fnamemodify(file, ":h")
+  local stem = vim.fn.fnamemodify(file, ":t:r")
+  local ext = vim.fn.fnamemodify(file, ":e")
+
+  local candidates = {}
+  local groups = { header_exts, source_exts }
+  for _, group in ipairs(groups) do
+    for _, e in ipairs(group) do
+      if e ~= ext then
+        table.insert(candidates, dir .. "/" .. stem .. "." .. e)
+      end
+    end
+  end
+
+  local target
+  for _, f in ipairs(candidates) do
+    if vim.fn.filereadable(f) == 1 then
+      target = f
+      break
+    end
+  end
+  if not target then
+    vim.notify("No header/implementation file found for " .. vim.fn.fnamemodify(file, ":t"),
+      vim.log.levels.WARN)
+    return
+  end
+
+  -- Already visible in some window: just go to it
+  local win = vim.fn.bufwinid(vim.fn.bufnr(target))
+  if win ~= -1 then
+    vim.api.nvim_set_current_win(win)
+    return
+  end
+
+  if #vim.api.nvim_tabpage_list_wins(0) > 1 then
+    vim.cmd.wincmd("w")
+  else
+    vim.cmd("rightbelow vsplit")
+  end
+  vim.cmd.edit(vim.fn.fnameescape(target))
+end
+
 -- Copilot ----------------------------------------------------------------
 -- Off by default. The first toggle starts Copilot; each toggle turns it
 -- on or off in the current buffer only (like M-x copilot-mode).
