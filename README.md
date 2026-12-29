@@ -76,7 +76,7 @@ except `o`, which goes to the other window as in Emacs.
 | `K` | Hover documentation (press again to enter the window) |
 | `Space c k` | Documentation in a split that stays open (`q` closes it) |
 | `Ctrl-s` (insert mode) | Signature help while typing arguments |
-| `grr` | Find references |
+| `grr` | Find references (fzf picker, like `Space f s`) |
 | `grn` | Rename symbol everywhere |
 | `gra` | Code actions |
 | `gO` | Symbols in the buffer |

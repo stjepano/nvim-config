@@ -39,10 +39,12 @@ for key, spec in pairs({
 end
 
 -- Code (LSP). Built-in defaults also apply: K hover, grn rename,
--- grr references, gra code action, gri implementation, gO symbols,
+-- gra code action, gri implementation, gO symbols,
 -- Ctrl-S signature help in insert mode, [d ]d diagnostics.
+-- grr is rebound below to the fzf-lua picker instead of the quickfix window.
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
+map("n", "grr", fzf.lsp_references, { desc = "Find references (fzf picker)" })
 map("n", "<leader>cf", function() vim.lsp.buf.format({ timeout_ms = 2000 }) end,
   { desc = "Format buffer" })
 map("n", "<leader>cs", function() require("config.signature").insert() end,
